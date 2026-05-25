@@ -1,0 +1,126 @@
+@import url('https://fonts.googleapis.com/css2?family=VT323&family=Silkscreen:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme inline {
+    --font-heading: 'Silkscreen', monospace;
+    --font-sans: 'VT323', monospace;
+    --font-mono: 'VT323', monospace;
+    --font-pixel: 'Silkscreen', monospace;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    image-rendering: pixelated;
+  }
+  body {
+    background: #07111f;
+    color: #f8f7e9;
+    font-size: 1.25rem;
+    overflow: hidden;
+    letter-spacing: 0.02em;
+  }
+}
+
+/* ─── AAA Immersive World CSS ─────────────────────────────────────────────── */
+
+
+
+.pixel-frame {
+  position: relative;
+  border: 4px solid #1e293b;
+  border-right-color: #0f172a;
+  border-bottom-color: #0f172a;
+  border-top-color: #475569;
+  border-left-color: #475569;
+  background: rgba(4, 10, 24, 0.7);
+  box-shadow: 8px 8px 0px rgba(0,0,0,0.5), inset 0 0 40px rgba(0, 0, 0, 0.9);
+}
+
+.pixel-button {
+  position: relative;
+  border: 3px solid #1e293b;
+  border-right-color: #0f172a;
+  border-bottom-color: #0f172a;
+  border-top-color: #64748b;
+  border-left-color: #64748b;
+  background: rgba(15, 23, 42, 0.8);
+  color: rgba(255, 255, 255, 0.8);
+  transition: all 0.1s ease;
+  box-shadow: 4px 4px 0px rgba(0,0,0,0.6);
+}
+
+.pixel-button:hover {
+  background: rgba(30, 41, 59, 0.9);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 6px 6px 0px rgba(0,0,0,0.5);
+}
+
+.pixel-button:active {
+  transform: translateY(2px) translateX(2px);
+  box-shadow: 0px 0px 0px rgba(0,0,0,0);
+  border-top-color: #0f172a;
+  border-left-color: #0f172a;
+  border-right-color: #64748b;
+  border-bottom-color: #64748b;
+}
+
+.hologram-panel {
+  position: relative;
+  border: 2px solid rgba(103, 232, 249, 0.5);
+  background: linear-gradient(135deg, rgba(2, 6, 23, 0.8) 0%, rgba(8, 20, 40, 0.9) 100%);
+  box-shadow: inset 0 0 40px rgba(103, 232, 249, 0.15), 0 0 30px rgba(103, 232, 249, 0.1);
+  text-shadow: 0 0 5px rgba(103, 232, 249, 0.5);
+}
+
+.hologram-panel::before {
+  content: "";
+  position: absolute;
+  top: -2px; left: -2px; right: -2px; bottom: -2px;
+  background: linear-gradient(90deg, #67e8f9, transparent, #67e8f9);
+  opacity: 0.3;
+  z-index: -1;
+  filter: blur(8px);
+}
+
+.hologram-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(103, 232, 249, 0.05) 2px,
+    rgba(103, 232, 249, 0.05) 4px
+  );
+}
+
+/* Recharts Customization for Hologram Style */
+.recharts-wrapper {
+  font-family: 'Silkscreen', monospace;
+}
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: rgba(103, 232, 249, 0.1);
+}
+
+@keyframes blink-core {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.3; transform: scale(0.8); }
+}
+
+.focus-camera {
+  transition: all 0.5s ease-in-out;
+}
+
+/* Scrollbar hiding */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
